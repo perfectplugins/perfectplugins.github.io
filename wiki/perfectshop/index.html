@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PerfectShop — Wiki | Perfect Plugins</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="../../" class="nav-logo"><img src="../../assets/img/logo.png" alt="Perfect Plugin Series" class="nav-logo-img"><span>Perfect</span>Plugins</a>
+    <ul class="nav-links">
+      <li><a href="../../">Home</a></li>
+      <li><a href="../../#plugins">Plugins</a></li>
+      <li><a href="https://builtbybit.com/creators/katsuyatv.502728/">Store</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wiki-layout">
+  <aside class="wiki-sidebar">
+    <h3>PerfectShop</h3>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#installation">Installation</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#economy">Economy</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#durability">Durability</a></li>
+      <li><a href="#config">Configuration</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </aside>
+
+  <main class="wiki-content">
+    <h1 id="overview">PerfectShop</h1>
+    <table>
+      <tr><th>Version</th><td>1.0.0</td></tr>
+      <tr><th>Status</th><td>Released - $14.99 - <a href="https://builtbybit.com/resources/perfectshop-auction-house-shops.138065/">BuiltByBit</a></td></tr>
+      <tr><th>Platform</th><td>Hytale Server Plugin (Update 7)</td></tr>
+      <tr><th>Languages</th><td>EN</td></tr>
+      <tr><th>Dependencies</th><td>None (PerfectEconomy, Ecotale or EliteEssentials optional)</td></tr>
+    </table>
+    <p>A complete market for your server: a server shop with dynamic prices, an auction house between players, and player shops built on a chest. Everything is in-game pages.</p>
+
+    <h2 id="installation">Installation</h2>
+    <ol>
+      <li>Drop <code>PerfectShop-1.0.0.jar</code> into your server's <code>mods/</code> folder</li>
+      <li>Start or restart the server</li>
+      <li>Players use <code>/shop</code> and <code>/ah</code>; admins use <code>/shop admin</code></li>
+    </ol>
+    <p>No other plugin is needed. If you used the small shop of PerfectEconomy 1.x, it is imported into the PerfectShop catalogue on the first start (PerfectEconomy's own file is only read, never changed).</p>
+
+    <h2 id="features">Features</h2>
+    <h3>Server shop (/shop)</h3>
+    <ul>
+      <li>Buy and Sell tabs, categories, search, "Today's offers"</li>
+      <li><strong>Dynamic prices</strong>: the price rises with every unit bought and drops with every unit sold, between a floor and a cap, and slowly returns to its base; 24 h curve and trend shown</li>
+      <li>Fixed prices per article if you prefer</li>
+      <li>Stock with automatic restock, daily limit per player, bundles (x16), quantity x1 / x10 / max, confirmation before paying</li>
+      <li>Daily offers at a discount, picked every few hours</li>
+      <li>Rank prices: any permission can get a discount, the best one applies</li>
+      <li>Sell all from your bag in one click</li>
+    </ul>
+    <h3>Auction house (/ah)</h3>
+    <ul>
+      <li>Browse with categories, search (item or seller), sort, currency filter, "only what I can afford", price compared with the 24 h average</li>
+      <li>Partial buy of a stack (10 of 64)</li>
+      <li>Sell with quantity, price each, currency and duration; Undercut and Average buttons; tax, fee and net shown before listing</li>
+      <li>My listings and Collect: sales money and returned items wait for you, even offline; chat message when something sells</li>
+      <li>Tax, listing fee, price min / max, allowed currencies, durations, blocked items, listings and duration by rank, big-listing announcements</li>
+    </ul>
+    <h3>Player shops (chest)</h3>
+    <ul>
+      <li>Look at a chest and type <code>/shop create &lt;name&gt;</code>; players press the use key on it to open the shop</li>
+      <li>Customers buy what the chest holds; the money waits in your shop until you collect it</li>
+      <li>Optional buying: set a price and an "up to" amount to buy items from customers</li>
+      <li><code>/shop my</code> manages your shops, with server and auction prices to compare</li>
+      <li>The chest is protected: only the owner and staff can open, hit or break it, and no chest can be placed against it</li>
+      <li>Hytale signs cannot hold text, so the shop name is shown in the page</li>
+    </ul>
+    <h3>Admin panel (/shop admin)</h3>
+    <ul>
+      <li>Catalogue editor: categories, articles, item picker, dynamic / fixed prices, stock, limits, offers, rank prices</li>
+      <li>Auction house rules and Moderation (remove a suspicious listing with a reason: items go back to the seller)</li>
+      <li>Sales log (server shop, auction, player shops, staff removals) with period, search, totals and CSV export; kept 90 days</li>
+    </ul>
+
+    <h2 id="economy">Economy</h2>
+    <p>PerfectShop chooses the money by itself, in this order:</p>
+    <ol>
+      <li><strong>PerfectEconomy</strong> (free): several currencies; each payment shows a reason in the PerfectEconomy history</li>
+      <li><strong>Ecotale</strong> or <strong>EliteEssentials</strong>: one currency</li>
+      <li><strong>No economy plugin</strong>: an item of the game is the money (gold ingot by default). Prices are whole numbers; ingots that do not fit in the bag wait in <code>/ah</code> Collect</li>
+    </ol>
+    <p>To force a choice, set <code>economy.provider</code> in <code>config.json</code> to <code>auto</code>, <code>perfecteconomy</code>, <code>ecotale</code>, <code>eliteessentials</code> or <code>items</code>. See <a href="../perfecteconomy/">PerfectEconomy</a>.</p>
+
+    <h2 id="commands">Commands</h2>
+    <table>
+      <tr><th>Command</th><th>Description</th><th>Permission</th></tr>
+      <tr><td><code>/shop</code> (alias <code>/pshop</code>)</td><td>Open the server shop</td><td>perfectshop.use</td></tr>
+      <tr><td><code>/shop my</code></td><td>Your player shops</td><td>perfectshop.use</td></tr>
+      <tr><td><code>/shop create &lt;name&gt;</code></td><td>Turn the chest you look at into your shop</td><td>perfectshop.playershop</td></tr>
+      <tr><td><code>/shop remove</code></td><td>Remove the shop you look at</td><td>perfectshop.use</td></tr>
+      <tr><td><code>/shop admin</code></td><td>Admin panel</td><td>perfectshop.admin</td></tr>
+      <tr><td><code>/shop log</code></td><td>Sales log in chat</td><td>perfectshop.admin</td></tr>
+      <tr><td><code>/ah</code></td><td>Open the auction house (<code>/ah sell</code>, <code>/ah mine</code>, <code>/ah collect</code> open a tab)</td><td>perfectshop.auction</td></tr>
+    </table>
+
+    <h2 id="permissions">Permissions</h2>
+    <table>
+      <tr><th>Permission</th><th>Description</th></tr>
+      <tr><td><code>perfectshop.use</code></td><td>/shop (every player by default)</td></tr>
+      <tr><td><code>perfectshop.auction</code></td><td>/ah (every player by default)</td></tr>
+      <tr><td><code>perfectshop.playershop</code></td><td>Create a player shop (allowed by default)</td></tr>
+      <tr><td><code>perfectshop.shops.&lt;N&gt;</code></td><td>Own up to N shops (default 3)</td></tr>
+      <tr><td><code>perfectshop.admin</code></td><td>Admin page, /shop log, break any shop chest</td></tr>
+      <tr><td><code>perfectshop.vip</code>, <code>perfectshop.mvp</code></td><td>Example ranks for rank prices and auction limits; you can use any permission</td></tr>
+    </table>
+
+    <h2 id="durability">Durability</h2>
+    <p>The durability of used weapons, armor and tools is shown wherever they are offered (bar and "73/120"). Items keep their exact durability and special data (stats from PerfectItemManager, quality) when listed, bought, cancelled or taken back. A worn item sold to the server shop is paid by its durability (price x 73/120, rounded down); broken items are never bought. The admin option <strong>Require full durability to sell</strong> (Auction house tab, off by default) blocks worn items from the auction house, player shops and the server shop.</p>
+
+    <h2 id="config">Configuration</h2>
+    <p>Files are stored in the world's <code>mods/KatsuyaTV_PerfectShop/</code> folder: <code>config.json</code>, <code>catalogue.json</code>, <code>auction.json</code>, <code>playershops.json</code> and <code>sales.json</code>. Most settings are edited in game from <code>/shop admin</code>.</p>
+    <h3>config.json</h3>
+    <pre><code>{
+  "economy": { "provider": "auto",
+               "itemCurrency": { "itemId": "Ingredient_Bar_Gold", "displayName": "Gold", "symbol": "G" } },
+  "priceDecimals": 0,
+  "importEconomyShop": true,
+  "dailyOffers": 3,
+  "dailyOfferHours": 6,
+  "playerShops": true,
+  "maxShops": 3,
+  "maxOffers": 8,
+  "chestReach": 6,
+  "logKeepDays": 90
+}</code></pre>
+
+    <h2 id="faq">FAQ</h2>
+
+    <h3>Do I need PerfectEconomy?</h3>
+    <p>No. Without any economy plugin, PerfectShop uses gold ingots as money. With PerfectEconomy you get several currencies.</p>
+
+    <h3>What happens to the old PerfectEconomy shop?</h3>
+    <p>It is imported into the PerfectShop catalogue on the first start; the original <code>shop.json</code> is not changed.</p>
+
+    <h3>Can a player lose items or money if something goes wrong?</h3>
+    <p>Money and items move under one lock, and files are written safely. Items that cannot be given are returned and the money is refunded.</p>
+
+    <h3>Are the pages translated?</h3>
+    <p>Pages and messages are in English in 1.0.0.</p>
+  </main>
+</div>
+
+<footer>
+  <p>Made by <a href="https://github.com/perfectplugins">KatsuyaTV</a> &mdash; Perfect Plugins 2026</p>
+</footer>
+</body>
+</html>
