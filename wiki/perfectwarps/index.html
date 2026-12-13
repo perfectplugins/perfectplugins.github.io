@@ -22,107 +22,157 @@
       <li><a href="#overview">Overview</a></li>
       <li><a href="#installation">Installation</a></li>
       <li><a href="#warp-menu">Warp Menu</a></li>
-      <li><a href="#admin">Admin Panel</a></li>
-      <li><a href="#categories">Categories</a></li>
-      <li><a href="#favorites">Favorites</a></li>
-      <li><a href="#cooldowns">Cooldowns</a></li>
-      <li><a href="#commands">Commands</a></li>
-      <li><a href="#config">Configuration</a></li>
+      <li><a href="#travel">Travelling</a></li>
+      <li><a href="#price">Prices</a></li>
+      <li><a href="#admin">Editor</a></li>
+      <li><a href="#settings">Settings Tab</a></li>
       <li><a href="#import-export">Import / Export</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#config">Configuration</a></li>
+      <li><a href="#updating">Updating from 1.x</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
   </aside>
   <main class="wiki-content">
     <h1 id="overview">PerfectWarps</h1>
-    <p>Complete warp teleportation system with custom icons, categories, favorites, cooldowns, movement cancellation, teleport stats, and a full admin UI.</p>
+    <p>Server warps with a menu players like to use and an editor in game: categories, favorites, search, an icon per warp, permission, wait, cooldown and price, travel effects, <code>/pw back</code>, and JSON export and import.</p>
 
     <table>
-      <tr><th>Version</th><td>1.0</td></tr>
+      <tr><th>Version</th><td>2.0.1</td></tr>
       <tr><th>Platform</th><td>Hytale Server Plugin</td></tr>
-      <tr><th>Java</th><td>21+</td></tr>
+      <tr><th>Compatibility</th><td>Hytale Update 8 (server 0.8.1)</td></tr>
       <tr><th>Dependencies</th><td>None</td></tr>
-      <tr><th>Languages</th><td>EN, FR, ES, DE, IT</td></tr>
+      <tr><th>Optional</th><td>PerfectEconomy, Ecotale or EliteEssentials for prices</td></tr>
+      <tr><th>Languages</th><td>English, French, Spanish, Portuguese (Brazil), Russian, Ukrainian, Simplified Chinese (each player reads his own game language)</td></tr>
     </table>
     <p><a href="https://builtbybit.com/resources/perfectwarps.100247/" style="display:inline-block;padding:0.5rem 1.5rem;background:#ff6b00;color:#fff;border-radius:8px;font-weight:600;margin-top:0.5rem;">Buy on BuiltByBit</a></p>
 
     <h2 id="installation">Installation</h2>
     <ol>
-      <li>Drop <code>PerfectWarps-1.0.jar</code> in <code>mods/</code></li>
-      <li>Start the server</li>
-      <li>Use <code>/pw admin</code> to create your first warp</li>
-      <li>Players use <code>/warps</code> to open the warp menu</li>
+      <li>Stop the server and put <code>PerfectWarps-2.0.0.jar</code> in your mods folder (in place of the old jar if you are updating).</li>
+      <li>Start the server.</li>
+      <li>Stand where you want a warp and type <code>/pw set Spawn</code>, or open <code>/pw admin</code>.</li>
+      <li>Players use <code>/warps</code>.</li>
     </ol>
 
     <h2 id="warp-menu">Warp Menu (/warps)</h2>
-    <p>Players see a paginated list with:</p>
+    <p>A window with a search box, a column of filters (All, Favorites and every category) and eight warps per page. Each line has:</p>
     <ul>
-      <li><strong>Item icon</strong> per warp (configurable by admin)</li>
-      <li><strong>Name</strong> in bold white</li>
-      <li><strong>Description</strong> + teleport count</li>
-      <li><strong>Delay/cooldown info</strong> in cyan</li>
-      <li><strong>Favorite star</strong> (gold) to bookmark</li>
-      <li><strong>"Warp" button</strong> to teleport</li>
+      <li>a favorite star;</li>
+      <li>the warp's item icon, its name and its description;</li>
+      <li>the wait, the cooldown, the price and the number of visits;</li>
+      <li>a Travel button.</li>
     </ul>
-    <p>Empty rows and pagination are hidden automatically. Category tabs filter the list.</p>
+    <p>A warp the player cannot use shows why: a lock (no permission), "Closed", or the cooldown left. Its Travel button is greyed and the tooltip gives the reason. With <code>showLockedWarps</code> off, warps a player cannot use are hidden instead.</p>
 
-    <h2 id="admin">Admin Panel (/pw admin)</h2>
+    <h2 id="travel">Travelling</h2>
     <ul>
-      <li><strong>Left sidebar</strong>: paginated warp list, "New Warp" button</li>
-      <li><strong>Right panel</strong>: editable text fields for name, description, icon, delay, permission, priority</li>
-      <li><strong>Icon preview</strong>: shows the selected item icon</li>
-      <li><strong>Teleport stats</strong>: total teleports displayed</li>
-      <li><strong>"Set Here"</strong>: updates warp position to your location</li>
-      <li><strong>"Delete"</strong>: requires double-click confirmation</li>
-      <li><strong>"Create"</strong>: fill in name and click Save to create at your position</li>
+      <li><code>/pw &lt;warp&gt;</code> and <code>/warps &lt;warp&gt;</code> travel straight to a warp.</li>
+      <li><code>/pw back</code> takes you back to where you were before your last warp.</li>
+      <li><strong>Wait</strong>: a warp can have a wait in seconds. A countdown "TRAVELLING TO" sits under the crosshair. Moving cancels the trip (<code>cancelOnMove</code>), and so does taking a hit (<code>cancelOnHit</code>). Starting a second trip cancels the first.</li>
+      <li><strong>Cooldown</strong>: per warp, or one cooldown for all warps (<code>sharedCooldown</code>). Cooldowns are kept across restarts.</li>
+      <li><strong>Arrival</strong>: you face the way the admin chose, with a short "Arrived at &lt;name&gt;" title, particles and a sound. A warp in another world takes you to that world.</li>
     </ul>
 
-    <h2 id="categories">Categories</h2>
-    <p>Set a category on each warp (e.g. "Spawn", "Shop", "Arena"). Players see category tabs at the top of the warp menu and can filter by category.</p>
+    <h2 id="price">Prices</h2>
+    <p>Any warp can have a price. It is paid with PerfectEconomy, Ecotale or EliteEssentials when one is installed (in that order), otherwise with game items (a Gold Ingot by default, set in <code>economy.itemCurrency</code>). The price is only taken when the player really leaves, never on a cancelled trip.</p>
 
-    <h2 id="favorites">Favorites</h2>
-    <p>Players click the gold star next to any warp to add it to their favorites. Click "Fav" tab to see only favorited warps. Favorites persist across sessions.</p>
-
-    <h2 id="cooldowns">Cooldowns & Movement Cancel</h2>
+    <h2 id="admin">Editor (/pw admin)</h2>
+    <p>Needs <code>perfectwarps.admin</code>. A menu on the left (Warps, Settings, Import and export) and the warp list with arrows to set the order. For the selected warp:</p>
     <ul>
-      <li><strong>Cooldown</strong>: set per warp in seconds. Players see remaining cooldown in the UI.</li>
-      <li><strong>Delay</strong>: countdown before teleport. If the player moves during the countdown, teleportation is cancelled instantly.</li>
+      <li><strong>Name</strong>: letters, numbers, - and _ (1 to 32). Renaming keeps the favorites, visits and cooldowns.</li>
+      <li><strong>Icon</strong>: a grid of game items with search.</li>
+      <li><strong>Category</strong>: from the list, or type a new one.</li>
+      <li><strong>Permission</strong>, <strong>wait</strong>, <strong>cooldown</strong>, <strong>price</strong> and <strong>Open to players</strong>.</li>
+      <li><strong>Move here</strong> (also keeps the way you face) and <strong>Go there</strong>.</li>
+      <li><strong>Delete</strong>, with a confirmation: "Delete the warp “Spawn”?"</li>
     </ul>
+    <p>Save and Revert are at the bottom, with a line that says "Unsaved changes." or "Same as the file on the server.". New warps are created with the New warp button or <code>/pw set &lt;name&gt;</code>.</p>
+
+    <h2 id="settings">Settings Tab</h2>
+    <p>Warp limit (0 = no limit), wait and cooldown of new warps, cancel on move, cancel on hit, countdown on screen, one cooldown for every warp, show or hide locked warps, particle and sound. The particle and sound ids are checked against the game files before saving.</p>
+
+    <h2 id="import-export">Import / Export</h2>
+    <p><code>/pw export</code> writes <code>warps_export.json</code> in the plugin's data folder. Copy it to another server and run <code>/pw import</code>: only new warps (by name) are added, existing ones are not overwritten. The Import and export tab does the same and can also copy the warps made with the game's own <code>/warp set</code> into PerfectWarps.</p>
 
     <h2 id="commands">Commands</h2>
     <table>
       <tr><th>Command</th><th>Description</th></tr>
-      <tr><td><code>/pw</code> or <code>/warps</code></td><td>Open warp menu</td></tr>
-      <tr><td><code>/pw admin</code></td><td>Open admin panel</td></tr>
-      <tr><td><code>/pw set &lt;name&gt;</code></td><td>Quick create warp at your position</td></tr>
-      <tr><td><code>/pw delete &lt;name&gt;</code></td><td>Delete a warp</td></tr>
-      <tr><td><code>/pw export</code></td><td>Export all warps to JSON</td></tr>
-      <tr><td><code>/pw import</code></td><td>Import warps from JSON</td></tr>
-      <tr><td><code>/pw setlang &lt;code&gt;</code></td><td>Set language (EN, FR, ES, DE, IT)</td></tr>
-      <tr><td><code>/pw help</code></td><td>Show help</td></tr>
+      <tr><td><code>/warps</code> or <code>/pw</code></td><td>Open the warp menu</td></tr>
+      <tr><td><code>/warps &lt;warp&gt;</code> or <code>/pw &lt;warp&gt;</code></td><td>Travel to a warp</td></tr>
+      <tr><td><code>/pw back</code></td><td>Go back to where you were before your last warp</td></tr>
+      <tr><td><code>/pw help</code></td><td>Show the commands you can use</td></tr>
+      <tr><td><code>/pw admin</code></td><td>Admins: open the editor</td></tr>
+      <tr><td><code>/pw set &lt;name&gt;</code></td><td>Admins: create a warp where you stand, facing where you look</td></tr>
+      <tr><td><code>/pw delete &lt;name&gt;</code></td><td>Admins: delete a warp</td></tr>
+      <tr><td><code>/pw export</code>, <code>/pw import</code></td><td>Admins: warps_export.json both ways</td></tr>
+      <tr><td><code>/pw reload</code></td><td>Admins: read the files again</td></tr>
+      <tr><td><code>/pw setlang</code></td><td>Only says that the plugin follows each player's game language</td></tr>
+    </table>
+    <p>The game has its own <code>/warp</code> command. PerfectWarps uses <code>/warps</code> and <code>/pw</code>, so both can live on the same server.</p>
+
+    <h2 id="permissions">Permissions</h2>
+    <table>
+      <tr><th>Permission</th><th>Description</th></tr>
+      <tr><td><code>perfectwarps.use</code></td><td>Open the menu and travel (given to every player by default)</td></tr>
+      <tr><td><code>perfectwarps.back</code></td><td>/pw back (given by default)</td></tr>
+      <tr><td><code>perfectwarps.admin</code></td><td>The editor and the admin commands</td></tr>
+      <tr><td><code>perfectwarps.bypass.warmup</code></td><td>No wait</td></tr>
+      <tr><td><code>perfectwarps.bypass.cooldown</code></td><td>No cooldown</td></tr>
+      <tr><td><code>perfectwarps.bypass.cost</code></td><td>Travel for free</td></tr>
+      <tr><td>the permission typed on a warp</td><td>Only players who have it can use that warp</td></tr>
     </table>
 
     <h2 id="config">Configuration</h2>
-    <p>File: <code>UserData/Saves/MODDING/mods/KatsuyaTV_PerfectWarps/config.json</code></p>
+    <p>File: <code>config.json</code> in the plugin's data folder (<code>mods/KatsuyaTV_PerfectWarps</code>). Warps, favorites and cooldowns are in their own files, written by the plugin. Everything can also be changed in game from <code>/pw admin</code>.</p>
     <pre><code>{
-  "lang": "EN",
+  "dataVersion": 2,
   "maxWarps": 0,
-  "defaultParticle": "VFX_Teleport",
-  "defaultSound": "SFX_UI_Teleport"
+  "defaults": { "delay": 0, "cooldown": 0 },
+  "travel": {
+    "cancelOnMove": true,
+    "cancelOnHit": true,
+    "countdownHud": true,
+    "sharedCooldown": false,
+    "showLockedWarps": true
+  },
+  "effects": {
+    "particles": true,
+    "sound": true,
+    "particleId": "Teleport",
+    "soundId": "SFX_Portal_Neutral_Teleport_Local"
+  },
+  "economy": {
+    "provider": "auto",
+    "itemCurrency": { "itemId": "Ingredient_Bar_Gold", "displayName": "Gold", "symbol": "G" }
+  }
 }</code></pre>
-    <p><code>maxWarps: 0</code> = unlimited.</p>
+    <p><code>maxWarps: 0</code> = unlimited. <code>economy.provider</code> is <code>auto</code>, <code>perfecteconomy</code>, <code>ecotale</code>, <code>eliteessentials</code> or <code>items</code>.</p>
 
-    <h2 id="import-export">Import / Export</h2>
-    <p><code>/pw export</code> saves all warps to <code>warps_export.json</code> in the plugin data folder. Copy this file to another server and run <code>/pw import</code> to load them. Only new warps (by name) are added — existing warps are not overwritten.</p>
+    <h2 id="updating">Updating from 1.x</h2>
+    <ul>
+      <li>The files move to <code>mods/KatsuyaTV_PerfectWarps</code>, the folder the server gives each plugin. On the first start the old folder (<code>UserData/Saves/MODDING/mods/KatsuyaTV_PerfectWarps</code>) is copied whole into <code>backup-1.x-&lt;date&gt;</code>, then your warps, favorites and settings are moved over. The old folder is left as it was.</li>
+      <li>Warps made in 1.x keep the player's own facing until an admin uses "Move here" on them.</li>
+      <li>config.json gets new sections (defaults, travel, effects, economy). The old <code>lang</code> setting is no longer used, and the 1.x particle and sound ids, which did not exist in the game, are replaced.</li>
+      <li>German and Italian are gone: the game has neither.</li>
+    </ul>
 
     <h2 id="faq">FAQ</h2>
-    <h3>Teleportation cancelled when I move?</h3>
-    <p>Intended behavior. If a warp has a delay, you must stay still during the countdown. Moving more than ~1.4 blocks cancels the teleport.</p>
-
-    <h3>How do categories work?</h3>
-    <p>Set a category name on a warp via the admin UI. Players see tabs at the top of the warp menu to filter by category.</p>
+    <h3>The trip is cancelled when I move.</h3>
+    <p>Intended when the warp has a wait and <code>cancelOnMove</code> is on. You can turn it off in the Settings tab, or give a player <code>perfectwarps.bypass.warmup</code>.</p>
 
     <h3>Can players create warps?</h3>
-    <p>Only admins can create warps. Players can only view and use them via <code>/warps</code>.</p>
+    <p>No. Only players with <code>perfectwarps.admin</code> create, delete and import warps.</p>
+
+    <h3>Normal players cannot open /warps.</h3>
+    <p>They need <code>perfectwarps.use</code>, which is given to everyone by default. Check that a permission group has not removed it.</p>
+
+    <h3>How do I move my warps to another server?</h3>
+    <p>Export on the first server, copy <code>warps_export.json</code> to the other one, and import.</p>
+
+    <h3>Can I keep the warps I made with the game's /warp?</h3>
+    <p>Yes: Import and export tab, "Game warps", Copy.</p>
   </main>
 </div>
 <footer><p>Made by <a href="https://github.com/katsuyatvcontact-ops">KatsuyaTV</a> -- Perfect Plugins 2026</p></footer>

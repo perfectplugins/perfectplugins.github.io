@@ -25,12 +25,19 @@
     <ul>
       <li><a href="#overview" class="active">Overview</a></li>
       <li><a href="#installation">Installation</a></li>
-      <li><a href="#portals">Portal Types</a></li>
-      <li><a href="#warp">Warp System</a></li>
-      <li><a href="#selector">Server Selector (v2.4)</a></li>
-      <li><a href="#hub">Hub Config (v2.4)</a></li>
-      <li><a href="#transfer">Server Transfer</a></li>
+      <li><a href="#pads">The 12 pads</a></li>
+      <li><a href="#linking">Linking</a></li>
+      <li><a href="#modes">Press F or walk on</a></li>
+      <li><a href="#arrival">Arrival</a></li>
+      <li><a href="#pad-settings">Per-pad settings</a></li>
+      <li><a href="#admin">Admin panel</a></li>
+      <li><a href="#servers">Server list</a></li>
+      <li><a href="#hub">Hub setup</a></li>
+      <li><a href="#transfer">Server pads</a></li>
       <li><a href="#commands">Commands</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#config">Configuration</a></li>
+      <li><a href="#updating">Updating from 2.x</a></li>
       <li><a href="#limitations">Limitations</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -38,72 +45,93 @@
 
   <main class="wiki-content">
     <h1 id="overview">PerfectPortals</h1>
-    <p>Two plugins in one: colored portal pads with warp system and server transfer, plus a server hub with live selector UI, per-backend queue, and pre-connect fallback. All driven by one JAR.</p>
+    <p>Portal pads that link two by two, and a server list for hub networks with live state, queue and fallback. Everything is done in game, in one JAR.</p>
 
     <table>
-      <tr><th>Version</th><td>2.4 (Hub Update)</td></tr>
+      <tr><th>Version</th><td>3.0.1</td></tr>
       <tr><th>Platform</th><td>Hytale Server Plugin</td></tr>
-      <tr><th>Java</th><td>21</td></tr>
+      <tr><th>Compatibility</th><td>Hytale Update 8 (server 0.8.1)</td></tr>
       <tr><th>Dependencies</th><td>None</td></tr>
+      <tr><th>Optional</th><td>PerfectEconomy, Ecotale or EliteEssentials for travel prices</td></tr>
+      <tr><th>Languages</th><td>English, French, Spanish, Portuguese (Brazil), Russian, Ukrainian, Simplified Chinese (each player reads his own game language)</td></tr>
     </table>
     <p><a href="https://builtbybit.com/resources/perfectportals-big-update.99308/" style="display:inline-block;padding:0.5rem 1.5rem;background:#ff6b00;color:#fff;border-radius:8px;font-weight:600;margin-top:0.5rem;">Buy on BuiltByBit</a></p>
 
     <h2 id="installation">Installation</h2>
-    <p><strong>v2.4 hub mode runs on every instance in your network.</strong> Install the JAR on the hub AND each backend you want to list. This is a change from v2.3.</p>
     <ol>
-      <li>Download <code>PerfectPortals-2.4.jar</code></li>
-      <li>Place it in <code>UserData/Mods/</code> on every server (hub + backends)</li>
-      <li>Start each server once so <code>proxy.json</code> auto-generates at <code>UserData/Saves/MODDING/mods/KatsuyaTV_PerfectPortals/proxy.json</code></li>
-      <li>Edit the hub's <code>proxy.json</code> to list every backend (see Hub Config below)</li>
-      <li>Open <code>statusHttpPort</code> (default 5540) between the hub and each backend in your firewall</li>
-      <li>Restart or run <code>/pportals reload</code></li>
+      <li>Stop the server and put <code>PerfectPortals-3.0.0.jar</code> in your mods folder (in place of the old jar if you are updating).</li>
+      <li>Start the server. Data goes to <code>mods/KatsuyaTV_PerfectPortals</code>.</li>
+      <li>Type <code>/pportals</code>, open the <strong>Pads</strong> tab and take two pads of the same colour.</li>
+      <li>Place them. They are linked.</li>
     </ol>
 
-    <h2 id="portals">Portal Types</h2>
-    <p>6 colors x 2 styles = 12 unique portals. Each has its own texture, particles, and icon.</p>
+    <h2 id="pads">The 12 pads</h2>
+    <p>Six colours (Red, Orange, Yellow, Green, Purple, Pink), each in a lit version and a dark version. Lit pads give a coloured glow; dark pads have the same texture and particles but no light. Every pad has its own inventory icon.</p>
+    <p>Pads have no crafting recipe: they are given by admins (Pads tab, or any item-giving tool). Only these 12 pads are portals; the game's own Ancient Gateway and return portals are left alone.</p>
 
-    <h3>Light Variants (colored glow)</h3>
-    <table>
-      <tr><th>Portal</th><th>Color</th><th>Light</th></tr>
-      <tr><td>Portal_Red</td><td>Red</td><td>Red glow (2 block radius)</td></tr>
-      <tr><td>Portal_Green</td><td>Green</td><td>Green glow</td></tr>
-      <tr><td>Portal_Purple</td><td>Purple</td><td>Purple glow</td></tr>
-      <tr><td>Portal_Orange</td><td>Orange</td><td>Orange glow</td></tr>
-      <tr><td>Portal_Pink</td><td>Pink</td><td>Pink glow</td></tr>
-      <tr><td>Portal_Yellow</td><td>Yellow</td><td>Yellow glow</td></tr>
-    </table>
-
-    <h3>Dark Variants (no light)</h3>
-    <p>Same textures and particles, no light emission: <code>Portal_Red_Dark</code>, <code>Portal_Green_Dark</code>, <code>Portal_Purple_Dark</code>, <code>Portal_Orange_Dark</code>, <code>Portal_Pink_Dark</code>, <code>Portal_Yellow_Dark</code></p>
-
-    <h2 id="warp">Warp System</h2>
-    <p>Link any two portals together for instant bidirectional teleportation.</p>
-    <ol>
-      <li>Place two portals anywhere in the world</li>
-      <li>Open <code>/pportals</code> — the admin UI shows all placed portals</li>
-      <li>Click portal A in the list, then portal B</li>
-      <li>Click <strong>"Link A - B"</strong></li>
-      <li>Walk up to either portal and press <strong>[F]</strong> to teleport</li>
-    </ol>
-    <p>Links are bidirectional. Breaking a linked portal auto-cleans the link.</p>
-
-    <h2 id="selector">Server Selector UI (new in v2.4)</h2>
-    <p>Command: <code>/pportals servers</code> (permission <code>perfectportals.servers</code>).</p>
-    <p>Opens a browsable list of your configured backends. Each row shows:</p>
+    <h2 id="linking">Linking</h2>
     <ul>
-      <li>Display name (from <code>proxy.json</code>)</li>
-      <li>Live online/offline state (queried via HTTP every <code>pollIntervalMs</code>)</li>
-      <li>Current player count and max (if <code>maxPlayers</code> is set)</li>
-      <li>A JOIN button that transfers the player using <code>referToServer</code></li>
+      <li><strong>Automatic</strong>: when you place a second free pad of the same colour, it links to the first (setting <code>autoLinkEnabled</code>).</li>
+      <li><strong>By the player</strong>: press <strong>F</strong> on one of your own free pads. A small window lists your other free pads (same colour first) with their distance. One click links them. You can name the pad there too.</li>
+      <li><strong>By an admin</strong>: in the admin panel, choose the destination of a portal.</li>
     </ul>
-    <p>When a backend is full (count >= <code>maxPlayers</code>), the player is queued on the origin server. Chat shows their position every 5 sec. When a slot frees up, they are auto-transferred.</p>
-    <p>When a backend is offline and <code>fallbackHub</code> is set, the player is redirected to the fallback instead of failing.</p>
+    <p>Links work both ways and can cross worlds. Breaking a pad frees its partner. Linking a pad that is already linked asks first.</p>
 
-    <h2 id="hub">Hub Config (v2.4)</h2>
-    <p>Edit <code>UserData/Saves/MODDING/mods/KatsuyaTV_PerfectPortals/proxy.json</code>:</p>
+    <h2 id="modes">Press F or walk on</h2>
+    <p>One setting for the server (<code>activationMode</code>): <code>USE_KEY</code> (press F, the default), <code>COLLISION</code> (walk on the pad) or <code>BOTH</code>.</p>
+    <p>In walk-on mode you arrive in front of the other pad and have to step off before any pad takes you again, so players do not bounce back and forth. <code>walkOnDelaySeconds</code> sets the delay before a walk-on starts. Walk-on mode checks the players on the pads several times a second, world by world, and only when there are players in the world.</p>
 
+    <h2 id="arrival">Arrival</h2>
+    <ul>
+      <li>The side you leave from is read from the way the pad was placed. An admin can force North, East, South or West on a pad.</li>
+      <li>If the spot in front of the destination is blocked, you land on the pad itself instead of inside a wall.</li>
+      <li>A short "Arrived at &lt;name&gt;" title and the portal sound play on arrival. Both can be turned off.</li>
+    </ul>
+
+    <h2 id="pad-settings">Per-pad settings</h2>
+    <table>
+      <tr><th>Setting</th><th>What it does</th></tr>
+      <tr><td>Name</td><td>Up to 32 characters.</td></tr>
+      <tr><td>Destination</td><td>Nowhere, Portal, Server or Server list.</td></tr>
+      <tr><td>Arrival side</td><td>Automatic, or North / East / South / West.</td></tr>
+      <tr><td>Permission</td><td>Empty = everyone. Otherwise only players who have that permission can use the pad. A message tells the others they cannot.</td></tr>
+      <tr><td>Travel price</td><td>0 = free (default). Paid with PerfectEconomy, Ecotale or EliteEssentials when one is installed, otherwise with an item (gold ingot by default). Taken only when the player really leaves.</td></tr>
+      <tr><td>Countdown</td><td>For server pads: "TRAVELLING TO" and "Stay still" under the crosshair; moving or taking a hit cancels it.</td></tr>
+    </table>
+    <p>Pad protection (<code>protectPads</code>): only the owner and admins can break a pad. On for new servers, off for servers updating from 2.x.</p>
+
+    <h2 id="admin">Admin panel</h2>
+    <p><code>/pportals</code> opens the panel for players with <code>perfectportals.admin</code>. It has four tabs:</p>
+    <ul>
+      <li><strong>Portals</strong>: search and filters, owner name, destination, arrival side, permission, price, a Teleport button, and Delete with a confirmation (the block stays in the world).</li>
+      <li><strong>Settings</strong>: activation mode, walk-on delay, auto-link, pad protection, arrival title and sound. Settings are applied when you press Save.</li>
+      <li><strong>Hub</strong>: the servers of proxy.json (see below), live state, fallback server, status port and secret, "Check now". Save applies it without a restart.</li>
+      <li><strong>Pads</strong>: the 12 pads, one click puts one in your inventory.</li>
+    </ul>
+    <p>Press F on a pad the plugin does not know (placed by a prefab or <code>/paste</code>) as an admin to register it in your name.</p>
+
+    <h2 id="servers">Server list</h2>
+    <p><code>/pportals servers</code> or <code>/servers</code> (permission <code>perfectportals.servers</code>, given to everyone). It lists the servers of your hub with:</p>
+    <ul>
+      <li>All and Online filters, a search box and pages;</li>
+      <li>the state with a symbol and a word: Online, Full or Offline;</li>
+      <li>the number of players and the queue;</li>
+      <li>a Join button, greyed with the reason in its tooltip when the server cannot be joined.</li>
+    </ul>
+    <p>The list refreshes by itself while it is open. A full server puts the player in a queue: his position is sent only when it changes, a Leave queue button and <code>/pportals leave</code> take him out, and he leaves the queue when he disconnects. When a server is offline and a fallback server is set, the player is sent there.</p>
+
+    <h2 id="hub">Hub setup</h2>
+    <p>Put the same JAR on the hub and on every server you want in the list, and start each one once.</p>
+    <ol>
+      <li>On each server that others should list: <code>/pportals</code>, tab Hub, turn on <em>answer status requests</em>, choose a secret. Open the status port (5540 by default) in the firewall for the hub only.</li>
+      <li>On the hub: turn on <em>show the server list here</em>, add each server (name, public host, port, status port) with the same secret, choose a fallback server and press Save, then <em>Check now</em>.</li>
+      <li>Set a maximum of players on a server to get a queue (0 = no queue).</li>
+    </ol>
+    <p>Players are sent straight to the public address of the server. It must be reachable from the player's computer, not only from the hub, so never use <code>localhost</code>.</p>
+    <p>The same can be done in <code>proxy.json</code>:</p>
     <pre><code>{
-  "enabled": true,
+  "showServerList": true,
+  "answerStatus": true,
   "fallbackHub": "lobby",
   "statusHttpPort": 5540,
   "statusToken": "your-shared-secret",
@@ -115,99 +143,94 @@
       "port": 5520,
       "statusPort": 5540,
       "displayName": "Main Hub",
+      "description": "",
+      "icon": "",
       "maxPlayers": 0,
-      "hidden": false
-    },
-    "survival": {
-      "host": "survival.yourdomain.com",
-      "port": 5520,
-      "statusPort": 5540,
-      "displayName": "Survival",
-      "maxPlayers": 30,
       "hidden": false
     }
   }
 }</code></pre>
+    <p>The status answer is a small HTTP page: <code>GET /status?token=YOUR_SECRET</code> returns whether the server is online, its players and the plugin version. A wrong secret gets 403. Keep the status port on a trusted network.</p>
 
-    <h3>Root fields</h3>
-    <ul>
-      <li><code>enabled</code> — start the hub services on this instance</li>
-      <li><code>fallbackHub</code> — backend name used when a selected backend is offline</li>
-      <li><code>statusHttpPort</code> — port this server exposes for the <code>/status</code> endpoint</li>
-      <li><code>statusToken</code> — shared secret across all instances. Keep it private</li>
-      <li><code>pollIntervalMs</code> — how often the hub polls backends (default 5000)</li>
-      <li><code>httpTimeoutMs</code> — per-request timeout for HTTP polling</li>
-    </ul>
-
-    <h3>Per-backend fields</h3>
-    <ul>
-      <li><code>host</code> / <code>port</code> — address the player's client connects to. Must be public and reachable from the client, not just the hub</li>
-      <li><code>statusPort</code> — HTTP <code>/status</code> port on that backend</li>
-      <li><code>displayName</code> — shown in the selector UI</li>
-      <li><code>maxPlayers</code> — 0 disables the queue for that backend</li>
-      <li><code>hidden</code> — hide from the selector UI</li>
-    </ul>
-
-    <h3>Architecture</h3>
-    <pre><code>+----------+    HTTP /status     +-----------+
-|   Hub    |-------------------->|  Backend  |
-|  (5520)  |<--------------------|  (5520)   |
-+----+-----+  {online, players}  +-----------+
-     |
-     | referToServer(backendHost, 5520)   (direct, no proxy)
-     v
-   Client</code></pre>
-
-    <h2 id="transfer">Server Transfer (portal)</h2>
-    <p>A portal pad can be configured to transfer players to another Hytale server (outside the selector UI).</p>
-    <ol>
-      <li>Open <code>/pportals</code>, select a portal</li>
-      <li>Go to <strong>Server</strong> tab</li>
-      <li>Set <strong>Label</strong> to a backend name in <code>proxy.json</code> (e.g. <code>survival</code>)</li>
-      <li>Set Countdown if you want a delay</li>
-      <li>Walk into / interact with the portal to get transferred (with queue + fallback if applicable)</li>
-    </ol>
-    <p>If the label does not match a backend in <code>proxy.json</code>, the fields Host/Port in the portal config are used directly (raw <code>referToServer</code> without queue or fallback).</p>
+    <h2 id="transfer">Server pads</h2>
+    <p>Set a pad's destination to <strong>Server</strong>, choose one of the servers of the hub and, if you want, a countdown. Walking into the pad (or pressing F) sends the player there, with the queue and the fallback. A pad set to <strong>Server list</strong> opens the list instead.</p>
 
     <h2 id="commands">Commands</h2>
     <table>
-      <tr><th>Command</th><th>Permission</th><th>Description</th></tr>
-      <tr><td><code>/pportals servers</code></td><td>perfectportals.servers</td><td>Open the server selector UI</td></tr>
-      <tr><td><code>/pportals</code> or <code>/pportals menu</code></td><td>perfectportals.admin</td><td>Open the admin portal UI</td></tr>
-      <tr><td><code>/pportals list</code></td><td>perfectportals.admin</td><td>List all portals in chat</td></tr>
-      <tr><td><code>/pportals reload</code></td><td>perfectportals.admin</td><td>Reload portals + proxy.json</td></tr>
-      <tr><td><code>/pportals help</code></td><td>-</td><td>Show help</td></tr>
+      <tr><th>Command</th><th>Who</th><th>Description</th></tr>
+      <tr><td><code>/pportals</code></td><td>admins</td><td>Open the admin panel (other players get the help)</td></tr>
+      <tr><td><code>/pportals servers</code> or <code>/servers</code></td><td>everyone</td><td>Open the server list</td></tr>
+      <tr><td><code>/pportals leave</code></td><td>everyone</td><td>Leave the queue</td></tr>
+      <tr><td><code>/pportals list</code></td><td>admins</td><td>The first 10 portals in chat</td></tr>
+      <tr><td><code>/pportals reload</code></td><td>admins</td><td>Reload portals, config.json and proxy.json</td></tr>
+      <tr><td><code>/pportals help</code></td><td>everyone</td><td>Show the commands you can use</td></tr>
     </table>
+
+    <h2 id="permissions">Permissions</h2>
+    <table>
+      <tr><th>Permission</th><th>Description</th></tr>
+      <tr><td><code>perfectportals.use</code></td><td>Use pads (given to everyone by default)</td></tr>
+      <tr><td><code>perfectportals.servers</code></td><td>Open the server list (given to everyone by default)</td></tr>
+      <tr><td><code>perfectportals.admin</code></td><td>Admin panel and commands, break any pad, use every pad</td></tr>
+      <tr><td><code>perfectportals.bypass.cost</code></td><td>Travel without paying a pad's price</td></tr>
+      <tr><td><code>perfectportals.bypass.warmup</code></td><td>Skip the countdown of a server pad</td></tr>
+      <tr><td>the permission typed on a pad</td><td>Only players who have it can use that pad</td></tr>
+    </table>
+
+    <h2 id="config">Configuration</h2>
+    <p>Folder: <code>mods/KatsuyaTV_PerfectPortals</code>. Everything can also be changed in game from <code>/pportals</code>.</p>
+    <pre><code>{
+  "dataVersion": 3,
+  "activationMode": "USE_KEY",
+  "walkOnDelaySeconds": 1,
+  "autoLinkEnabled": true,
+  "protectPads": true,
+  "arrivalSound": true,
+  "arrivalTitle": true,
+  "arrivalParticle": "Teleport",
+  "arrivalSoundId": "SFX_Portal_Neutral_Teleport_Local",
+  "economy": {
+    "provider": "auto",
+    "itemCurrency": { "itemId": "Ingredient_Bar_Gold", "displayName": "Gold", "symbol": "G" }
+  }
+}</code></pre>
+    <p><code>economy.provider</code> is <code>auto</code>, <code>perfecteconomy</code>, <code>ecotale</code>, <code>eliteessentials</code> or <code>items</code>. Pads and links are in <code>portals.json</code>, written by the plugin.</p>
+
+    <h2 id="updating">Updating from 2.x</h2>
+    <ul>
+      <li>On the first start the files are copied from the old folder (<code>UserData/Saves/MODDING/mods/KatsuyaTV_PerfectPortals</code>) to <code>mods/KatsuyaTV_PerfectPortals</code>. The old folder is left as it was, and a <code>.2x-backup</code> copy of each file is made before anything is converted.</li>
+      <li>Portals, links, names, directions and hub servers are kept.</li>
+      <li>Pad protection stays off on a server coming from 2.x. Turn it on in Settings.</li>
+      <li>The old <code>enabled</code> switch of proxy.json is converted into <code>showServerList</code> and <code>answerStatus</code>.</li>
+      <li>There is no built-in TCP reverse proxy any more (removed in 2.4): players are sent to the public address of the server.</li>
+    </ul>
 
     <h2 id="limitations">Limitations</h2>
     <ul>
-      <li><strong>Mid-session fallback is not supported.</strong> If a backend crashes while a player is already in-world, the client will disconnect and needs to reconnect manually. Hytale's current plugin API has no packet to tell the client to reconnect elsewhere from a dying server. This will ship the day Hypixel adds it.</li>
-      <li><strong>Internal IP masking is not provided.</strong> Clients connect directly to each backend's public address. If you need this, a UDP/QUIC reverse proxy would be required (out of scope for the plugin).</li>
-      <li><strong>TLS on the status endpoint is not provided.</strong> Keep <code>statusHttpPort</code> on a trusted network or firewall it to the hub's IP.</li>
+      <li><strong>Mid-session fallback is not supported.</strong> If a server crashes while a player is in it, the client disconnects and has to reconnect: the plugin cannot tell the client to go elsewhere from a dying server.</li>
+      <li><strong>No address masking.</strong> Clients connect directly to the public address of each server.</li>
+      <li><strong>No TLS on the status page.</strong> Keep the status port on a trusted network or firewall it to the hub.</li>
     </ul>
 
     <h2 id="faq">FAQ</h2>
 
-    <h3>Do backend servers need PerfectPortals?</h3>
-    <p><strong>Yes, in v2.4.</strong> Each backend runs PerfectPortals to expose its <code>/status</code> HTTP endpoint so the hub can query its state. This changed from v2.3 (which had a TCP proxy that never actually worked with Hytale's QUIC/UDP traffic).</p>
+    <h3>Do the other servers need PerfectPortals?</h3>
+    <p>Only for the server list: each listed server runs PerfectPortals so it can answer the hub's status request. Portals inside one server need nothing else.</p>
 
-    <h3>Why not a TCP proxy like v2.3?</h3>
-    <p>Hytale uses QUIC over UDP for all gameplay traffic. A TCP proxy cannot forward QUIC. The v2.3 "built-in reverse proxy" was non-functional in practice. v2.4 uses direct <code>referToServer</code> with an HTTP sidecar for status data, which is a clean, working architecture.</p>
+    <h3>A server shows OFFLINE but it is running.</h3>
+    <p>The status request fails. Check that the status port is open from the hub, that the secret is the same on both sides, and that "answer status requests" is on on that server. Use "Check now" in the Hub tab.</p>
 
-    <h3>What does the status endpoint return?</h3>
-    <p><code>GET /status?token=YOUR_TOKEN</code> returns <code>{"online":true,"players":N,"version":"2.4"}</code>. Request without a token or with the wrong one returns 403.</p>
+    <h3>Join says it failed to connect.</h3>
+    <p>The host of the server must be reachable from the player's computer, not only from the hub.</p>
 
-    <h3>Can I use portals for same-server teleportation AND server transfer?</h3>
-    <p>Yes. Portals without a server label act as local warps. Portals with a server label matching a backend in <code>proxy.json</code> route through the hub (with queue/fallback). Portals with a server label that doesn't match trigger a raw transfer.</p>
+    <h3>My players cannot link their pads.</h3>
+    <p>They press F on one of their own free pads. If they placed pads of different colours, the window lists all their free pads, so any two can be linked.</p>
 
-    <h3>The UI shows a backend as OFFLINE but the backend is running.</h3>
-    <p>The <code>/status</code> HTTP call is failing. Check: (1) <code>statusHttpPort</code> is reachable from the hub, (2) <code>statusToken</code> matches on both ends, (3) no firewall is blocking.</p>
+    <h3>Can a pad lead to another world?</h3>
+    <p>Yes, when the destination world is loaded.</p>
 
-    <h3>JOIN gives "connection aborted" / "failed to connect".</h3>
-    <p>The <code>host</code> in the backend config must be reachable from the <strong>client's</strong> machine, not just the hub. Use a public hostname or IP, never <code>127.0.0.1</code> / <code>localhost</code>.</p>
-
-    <h3>How to upgrade from v2.3?</h3>
-    <p>Replace the JAR on every server, edit each <code>proxy.json</code> to the new schema (the old <code>listenPort</code>/<code>target</code> fields are gone), open the <code>statusHttpPort</code> in your firewall, restart.</p>
+    <h3>Is the Ancient Gateway affected?</h3>
+    <p>No. Only the 12 PerfectPortals pads are portals.</p>
   </main>
 </div>
 
