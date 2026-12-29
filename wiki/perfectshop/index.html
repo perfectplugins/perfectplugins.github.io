@@ -37,7 +37,7 @@
   <main class="wiki-content">
     <h1 id="overview">PerfectShop</h1>
     <table>
-      <tr><th>Version</th><td>1.0.1</td></tr>
+      <tr><th>Version</th><td>1.0.2</td></tr>
       <tr><th>Status</th><td>Released - $14.99 - <a href="https://builtbybit.com/resources/perfectshop-auction-house-shops.138065/">BuiltByBit</a></td></tr>
       <tr><th>Platform</th><td>Hytale Server Plugin (Update 8)</td></tr>
       <tr><th>Languages</th><td>EN</td></tr>
@@ -47,7 +47,7 @@
 
     <h2 id="installation">Installation</h2>
     <ol>
-      <li>Drop <code>PerfectShop-1.0.0.jar</code> into your server's <code>mods/</code> folder</li>
+      <li>Drop <code>PerfectShop-1.0.2.jar</code> into your server's <code>mods/</code> folder</li>
       <li>Start or restart the server</li>
       <li>Players use <code>/shop</code> and <code>/ah</code>; admins use <code>/shop admin</code></li>
     </ol>
@@ -91,7 +91,7 @@
     <h2 id="economy">Economy</h2>
     <p>PerfectShop chooses the money by itself, in this order:</p>
     <ol>
-      <li><strong>PerfectEconomy</strong> (free): several currencies; each payment shows a reason in the PerfectEconomy history</li>
+      <li><strong>PerfectEconomy</strong> (free): several currencies, each with the icon you pick in PerfectEconomy 2.0.2 or later; each payment shows a reason in the PerfectEconomy history</li>
       <li><strong>Ecotale</strong> or <strong>EliteEssentials</strong>: one currency</li>
       <li><strong>No economy plugin</strong>: an item of the game is the money (gold ingot by default). Prices are whole numbers; ingots that do not fit in the bag wait in <code>/ah</code> Collect</li>
     </ol>
@@ -145,6 +145,9 @@
     <h3>Do I need PerfectEconomy?</h3>
     <p>No. Without any economy plugin, PerfectShop uses gold ingots as money. With PerfectEconomy you get several currencies.</p>
 
+    <h3>All my currencies show the same gem. How do I change it?</h3>
+    <p>Update PerfectShop to 1.0.2 and PerfectEconomy to 2.0.2, then choose the icon of each currency in <code>/eco</code>, Currencies tab.</p>
+
     <h3>What happens to the old PerfectEconomy shop?</h3>
     <p>It is imported into the PerfectShop catalogue on the first start; the original <code>shop.json</code> is not changed.</p>
 
@@ -152,7 +155,7 @@
     <p>Money and items move under one lock, and files are written safely. Items that cannot be given are returned and the money is refunded.</p>
 
     <h3>Are the pages translated?</h3>
-    <p>Pages and messages are in English in 1.0.0.</p>
+    <p>Not yet: pages and messages are in English.</p>
   </main>
 </div>
 

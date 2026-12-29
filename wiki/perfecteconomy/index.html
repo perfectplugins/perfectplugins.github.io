@@ -37,17 +37,17 @@
   <main class="wiki-content">
     <h1 id="overview">PerfectEconomy</h1>
     <table>
-      <tr><th>Version</th><td>2.0.1</td></tr>
+      <tr><th>Version</th><td>2.0.2</td></tr>
       <tr><th>Price</th><td>Free</td></tr>
       <tr><th>Platform</th><td>Hytale Server Plugin</td></tr>
       <tr><th>Languages</th><td>EN, FR, ES, DE, IT, PT</td></tr>
       <tr><th>Dependencies</th><td>None</td></tr>
     </table>
-    <p>The free money base of the PerfectPlugins series: wallets, several currencies, a bank with daily interest, paper bank notes, transaction history, a leaderboard, an admin panel, and an API and placeholders for other plugins. PerfectJobs, PerfectNPC, PerfectSellChest and PerfectOneBlock use it; <a href="../perfectshop/">PerfectShop</a> will too.</p>
+    <p>The free money base of the PerfectPlugins series: wallets, several currencies, a bank with daily interest, paper bank notes, transaction history, a leaderboard, an admin panel, and an API and placeholders for other plugins. PerfectJobs, PerfectNPC, PerfectSellChest, PerfectOneBlock and <a href="../perfectshop/">PerfectShop</a> use it.</p>
 
     <h2 id="installation">Installation</h2>
     <ol>
-      <li>Drop <code>PerfectEconomy-2.0.0.jar</code> into your server's <code>mods/</code> folder</li>
+      <li>Drop <code>PerfectEconomy-2.0.2.jar</code> into your server's <code>mods/</code> folder</li>
       <li>Start or restart the server</li>
       <li>Config files are generated on first run</li>
       <li>Players use <code>/money</code>; admins use <code>/eco</code></li>
@@ -57,7 +57,7 @@
     <h2 id="features">Features</h2>
     <ul>
       <li><strong>/money page</strong>: Wallet, History, Send, Top, Bank, Notes</li>
-      <li><strong>Several currencies</strong>: id, name, symbol, format, decimals, starting balance, one default</li>
+      <li><strong>Several currencies</strong>: id, name, symbol, icon (coin, silver, gem, ruby, emerald or amethyst), format, decimals, starting balance, one default</li>
       <li><strong>Bank</strong> with daily interest (rate, daily cap, bank limit, payout hour, minimum balance)</li>
       <li><strong>Bank notes</strong>: paper notes to give or trade, cashed with a right-click; copies pay nothing; minimum, maximum and fee configurable</li>
       <li><strong>Transaction history</strong> with reason and source plugin; small payments from the same plugin are grouped</li>
@@ -98,6 +98,7 @@
       <tr><td><code>deposit(UUID, c, amount, reason)</code>, <code>withdraw(...)</code>, <code>setBalance(...)</code></td><td>Change a balance with a reason for the history</td></tr>
       <tr><td><code>transfer(from, to, c, amount, reason)</code></td><td>Atomic transfer</td></tr>
       <tr><td><code>format(c, amount)</code>, <code>getCurrencySymbol(c)</code>, <code>getCurrencyName(c)</code></td><td>Per-currency formatting</td></tr>
+      <tr><td><code>getCurrencyIcon(c)</code></td><td>Name of the currency's icon (2.0.2 and later)</td></tr>
       <tr><td><code>isAvailable()</code>, <code>getVersion()</code>, <code>resolvePlaceholders(UUID, text)</code></td><td>Utilities</td></tr>
     </table>
     <pre><code>// Soft integration through reflection
@@ -138,7 +139,10 @@ double bal = (double) m.invoke(null, playerUuid);</code></pre>
     <p>Yes, since 2.0.0. It is the money base the other PerfectPlugins plug into.</p>
 
     <h3>Can I add more currencies?</h3>
-    <p>Yes: <code>/eco</code>, Currencies tab. Each has its own id, name, symbol, format, decimals and starting balance.</p>
+    <p>Yes: <code>/eco</code>, Currencies tab. Each has its own id, name, symbol, icon, format, decimals and starting balance.</p>
+
+    <h3>How do I change the icon of a currency?</h3>
+    <p><code>/eco</code>, Currencies tab: pick one of the six icons and save. It shows in <code>/money</code>, in the admin panel and in PerfectShop 1.0.2 or later.</p>
 
     <h3>Can players duplicate a bank note?</h3>
     <p>No. Every note has an id registered on the server: a copied note pays nothing and is removed.</p>

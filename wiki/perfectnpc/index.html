@@ -44,7 +44,7 @@
   <main class="wiki-content">
     <h1 id="overview">PerfectNPC</h1>
     <table>
-      <tr><th>Version</th><td>3.0.1</td></tr>
+      <tr><th>Version</th><td>3.0.2</td></tr>
       <tr><th>Platform</th><td>Hytale Server Plugin (Update 8)</td></tr>
       <tr><th>Languages</th><td>Pages in English; chat messages in EN, FR, ES, DE, IT, PT (<code>/pnpc lang</code>)</td></tr>
       <tr><th>Dependencies</th><td>None (PerfectEconomy, Ecotale or EliteEssentials optional)</td></tr>
@@ -54,7 +54,7 @@
 
     <h2 id="installation">Installation</h2>
     <ol>
-      <li>Drop <code>PerfectNPC-3.0.0.jar</code> into your server's <code>mods/</code> folder</li>
+      <li>Drop <code>PerfectNPC-3.0.2.jar</code> into your server's <code>mods/</code> folder</li>
       <li>Start or restart the server</li>
       <li>Admins type <code>/pnpc</code>; players type <code>/quests</code> for their journal</li>
     </ol>
@@ -117,7 +117,7 @@
       <li><strong>Turn in</strong> at the NPC: the objectives are checked again, collected items are taken, then every reward is given (items, money, commands, tags, variables). "Collect" counts the items in the player's bag.</li>
       <li><strong>Markers</strong> over the NPC's head: <code>[!]</code> a quest to take, <code>[?]</code> a quest to turn in. Name plates are shared by all players, so the marker is the same for everyone.</li>
       <li><strong>Daily and weekly quests</strong>: weekly quests reset on <code>weeklyResetDay</code> (Monday by default) at the hour of <code>dailyShopResetHour</code>.</li>
-      <li><strong>Journal: <code>/quests</code></strong> - Active, Daily &amp; weekly (with the time before reset) and Done. Progress bars, who to return to and where, rewards, and a button to abandon a quest.</li>
+      <li><strong>Journal: <code>/quests</code></strong> - Active, Daily &amp; weekly (with the time before reset once a quest is done) and Done. Progress bars, who to return to and where, rewards, and a button to abandon a quest.</li>
     </ul>
 
     <h2 id="shops">Shops</h2>
@@ -163,13 +163,19 @@
     <p><code>/pnpc</code> opens the manager: a list of your NPCs with search, type filter and world, and for each one <strong>edit, teleport, duplicate, delete</strong> (with a confirmation; a copy is kept in <code>backups/deleted</code>). <strong>Six templates</strong> create a ready NPC where you stand.</p>
     <table>
       <tr><th>Tab</th><th>What you set</th></tr>
-      <tr><td>Identity</td><td>Name, title, name plate, interaction hint, model, equipment (armor and weapons), position, preview</td></tr>
+      <tr><td>Identity</td><td>Name, title, name plate, interaction hint, model, head turning toward players, appear and disappear effects, equipment (armor and weapons), position, preview</td></tr>
       <tr><td>Conversation</td><td>Pages and answers, each with an action, a condition and a reward</td></tr>
       <tr><td>Shop</td><td>Articles (picked in a searchable item list), categories, prices, barter ingredients, sell prices, daily offers, daily limits</td></tr>
       <tr><td>Quests</td><td>Name, repeat, turn-in at the NPC, description, start condition, objectives (kill, collect, break, place), rewards, head marker</td></tr>
-      <tr><td>Behavior</td><td>Frozen, invulnerable, non hostile, attitude, idle animation, commands and messages when a player comes near</td></tr>
+      <tr><td>Behavior</td><td>Frozen, invulnerable, non hostile, attitude (passive, neutral or aggressive), idle animation, commands and messages when a player comes near</td></tr>
     </table>
     <p>Tags and variables are typed in text fields so you can create new ones. Long lists use pages with arrows.</p>
+    <h3>Attitude</h3>
+    <ul>
+      <li><strong>Passive</strong>: never attacks.</li>
+      <li><strong>Neutral</strong>: attacks only when it is hit.</li>
+      <li><strong>Aggressive</strong>: attacks players. When it is not invulnerable it can be killed, and it comes back where you placed it after <code>respawnSeconds</code> (config.json, 60 by default, 0 = never). The other NPCs cannot die.</li>
+    </ul>
 
     <h2 id="commands">Commands</h2>
     <table>
@@ -177,9 +183,9 @@
       <tr><td><code>/quests</code></td><td>Open your quest journal</td><td>everyone</td></tr>
       <tr><td><code>/pnpc</code></td><td>Open the NPC manager and editor</td><td>perfectnpc.admin</td></tr>
       <tr><td><code>/pnpc help</code></td><td>List the commands</td><td>perfectnpc.admin</td></tr>
-      <tr><td><code>/pnpc reload</code></td><td>Reload the NPC data</td><td>perfectnpc.admin</td></tr>
+      <tr><td><code>/pnpc reload</code></td><td>Reload the NPC data and refresh the NPCs in the world</td><td>perfectnpc.admin</td></tr>
       <tr><td><code>/pnpc lang &lt;code&gt;</code></td><td>Change the plugin language (EN FR DE ES IT PT)</td><td>perfectnpc.admin and perfectnpc.lang</td></tr>
-      <tr><td><code>/pnpc duplicate &lt;npc id&gt;</code></td><td>Copy an NPC</td><td>perfectnpc.admin</td></tr>
+      <tr><td><code>/pnpc duplicate &lt;npc id&gt;</code></td><td>Copy an NPC, placed where you stand</td><td>perfectnpc.admin</td></tr>
     </table>
 
     <h2 id="permissions">Permissions</h2>
@@ -199,6 +205,7 @@
       <tr><td><code>dailyShopItemCount</code></td><td>6</td><td>Number of offers</td></tr>
       <tr><td><code>dailyShopResetHour</code></td><td>0</td><td>Hour of the daily (and weekly) reset</td></tr>
       <tr><td><code>weeklyResetDay</code></td><td>MONDAY</td><td>Day weekly quests reset (MONDAY to SUNDAY)</td></tr>
+      <tr><td><code>respawnSeconds</code></td><td>60</td><td>Seconds before a killed aggressive NPC comes back (0 = never)</td></tr>
       <tr><td><code>economy.provider</code></td><td>auto</td><td>See Money</td></tr>
       <tr><td><code>economy.itemCurrency</code></td><td>gold ingot</td><td>Item used as money when no economy plugin is found</td></tr>
     </table>
@@ -213,6 +220,15 @@
     </ul>
 
     <h2 id="changelog">Changelog</h2>
+    <h3>v3.0.2 - NPC, quest and shop fixes</h3>
+    <ul>
+      <li>NPCs: no more running on the spot when frozen, head turning works, attitudes work (passive, neutral, aggressive), removed equipment leaves the NPC, off-hand item visible, real appear and disappear effects</li>
+      <li>An aggressive NPC can be killed and comes back after <code>respawnSeconds</code></li>
+      <li>Editor: warning before losing unsaved changes, cleaner model list, <code>/pnpc duplicate</code> places the copy where you stand</li>
+      <li>Quests: rewards kept during a world change, same item asked twice added up, refused blocks not counted</li>
+      <li>Shop: exact quantity in the confirmation, daily limits reset on time, missing items cannot be bought</li>
+      <li>Lighter interface images, same look</li>
+    </ul>
     <h3>v3.0.1 - Hytale Update 8</h3>
     <ul><li>Hytale Update 8 compatibility: NPCs are spawned through the new NPC system, quest kill objectives recognise the creature again</li><li>Interface images shared with the other PerfectPlugins, so menus no longer show red crosses</li></ul>
     <h3>v3.0.0 - conversations, quests, shop and editor</h3>

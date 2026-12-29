@@ -45,7 +45,7 @@
   <main class="wiki-content">
     <h1 id="overview">PerfectHolograms</h1>
     <table>
-      <tr><th>Version</th><td>3.1.1</td></tr>
+      <tr><th>Version</th><td>3.1.2</td></tr>
       <tr><th>Platform</th><td>Hytale Server Plugin (Update 8)</td></tr>
       <tr><th>Languages</th><td>Menus and messages in English, French, Spanish, Portuguese (Brazil), Russian, Ukrainian and Chinese, each player in his game language</td></tr>
       <tr><th>Dependencies</th><td>None (PerfectEconomy, PerfectJobs and PerfectScoreboard optional)</td></tr>
@@ -55,7 +55,7 @@
 
     <h2 id="installation">Installation</h2>
     <ol>
-      <li>Drop <code>PerfectHolograms-3.1.0.jar</code> into your server's <code>mods/</code> folder, in place of the old jar</li>
+      <li>Drop <code>PerfectHolograms-3.1.2.jar</code> into your server's <code>mods/</code> folder, in place of the old jar</li>
       <li>Start or restart the server</li>
       <li>Type <code>/ph</code> in game</li>
       <li>Images: put the PNG (or animated GIF) in the plugin's <code>images/</code> folder, add it to a hologram, and restart the server once so the image assets load</li>
@@ -175,8 +175,8 @@
     <p>Other plugins can create and control holograms through the plugin's manager, by reflection and without a dependency: <code>create</code>, <code>setLines</code>, <code>setSize</code>, <code>getSize</code>, <code>setRotation</code>, <code>faceTowards</code>, <code>setSpacing</code>, <code>setOwner</code>, <code>delete</code>. The 2.x methods keep their names and types. <code>yaw</code> follows the game's block rotation: 0 faces -Z, 90 faces -X, 180 faces +Z, 270 faces +X. Size is 2 to 100, and the line spacing follows it. A hologram created with <code>setOwner</code> carries a "Created by &lt;plugin&gt;" tag in the list; PerfectLootbox uses this for crate holograms (keep their <code>plb_</code> name).</p>
 
     <h2 id="upgrade">Updating</h2>
-    <p><strong>From 3.0:</strong> replace the jar with <code>PerfectHolograms-3.1.0.jar</code> and restart. Nothing is converted: holograms keep their font, size and colours. Only the space between letters changes, so lines get narrower (about half as wide in Mono). <code>holograms.json</code> gets two fields, <code>outline</code> and <code>background</code>.</p>
-    <p><strong>From 2.x:</strong> replace the jar with <code>PerfectHolograms-3.1.0.jar</code> and restart. Your <code>holograms.json</code> is converted at the first save, and the 2.0.3 file is kept as <code>holograms.json.2.0.3-backup</code>. Existing holograms keep their look and size. The 2.x commands and the 2.x permission still work.</p>
+    <p><strong>From 3.0:</strong> replace the jar with <code>PerfectHolograms-3.1.2.jar</code> and restart. Nothing is converted: holograms keep their font, size and colours. Only the space between letters changes, so lines get narrower (about half as wide in Mono). <code>holograms.json</code> gets two fields, <code>outline</code> and <code>background</code>.</p>
+    <p><strong>From 2.x:</strong> replace the jar with <code>PerfectHolograms-3.1.2.jar</code> and restart. Your <code>holograms.json</code> is converted at the first save, and the 2.0.3 file is kept as <code>holograms.json.2.0.3-backup</code>. Existing holograms keep their look and size. The 2.x commands and the 2.x permission still work.</p>
 
     <h2 id="faq">FAQ</h2>
     <h3>Image not showing?</h3>
